@@ -291,3 +291,19 @@ The following list contains all upgrades and their corresponding IDs as of DREDG
 |tier-4-fishing-1|Modifies 2 cargo spaces to also hold Rods.|
 |tier-4-lights-1|Modifies 1 cargo space to also hold Lights.|
 |tier-4-storage-1|Adds 4 new cargo spaces|
+
+# Ability IDs
+The following list contains all abilities and their corresponding IDs as of DREDGE version 1.0.4. Enable an ability with `ability.add <id>` and disable an ability with `ability.remove <id>`, replacing `<id>` with your chosen ID.
+
+|ID|Ability|
+|-|-|
+|lights|Lights|
+|spyglass|Spyglass|
+|foghorn|Foghorn|
+|pot|Crab Pot|
+|trawl|Trawl Net|
+|bait|Bait|
+|haste|Haste|
+|atrophy|Atrophy|
+|banish|Banish|
+|manifest|Manifest|
