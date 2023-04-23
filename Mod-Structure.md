@@ -1,0 +1,57 @@
+# Overview
+With Winch, each mod has it's own folder within the `Mods` folder in the root directory of the game. This folder is where you can put all the content of your mod and have Winch load it into the game automatically when it starts.
+
+# mod_meta.json
+Each mod requires a file named `mod_meta.json` which defines some metadata for the mod and allows Winch to know what exactly it has to load and do on startup. It's a basic JSON file which can/must have the following attributes:
+
+| Key             | Value                                                                                                                                                            |
+|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ModAssembly     | The name of the .dll file in your mod's folder which should be loaded. (Required)                                                                                |
+| Entrypoint      | The name of the method in your Mod Assembly which should be called when the game starts. Format: `<Namespace>.<Class>/<Method>` (Must be a `public static void`) |
+| Version         | A version number for your mod in the format `[(alpha \| beta)-](Major).(Minor)`. Recommended.                                                                    |
+| MinWinchVersion | A version number defining the minimum required version of Winch for the mod to load. Same format as `Version` field.                                             |
+| Dependencies    | A string array of mod names which your mod depends on. Minimum versions can be defined using `<ModName>@<MinimumVersion>`.                                       |
+| DefaultConfig   | A JSON object representing the default contents of your mod's config file. If undefined, no config file will be generated.                                       |
+
+# Assets
+Winch features a multitude of automated asset loading mechanisms. All assets which should be loaded by Winch must be placed in a subfolder of an `Assets` folder within the mod's folder depending on the type of asset.
+
+## Localized Strings
+DREDGE uses Unity Localization in order to display text in various languages. Winch supports loading custom localized strings using a `Localization` Asset subfolder. You can put JSON files with the name format `<LocaleCode>.json` in this folder and they will be loaded and assigned to the corresponding Locale automatically. The following locales are available (as of DREDGE v1.0.4):
+
+| Locale Code | Language              |
+|-------------|-----------------------|
+| `en`        | English               |
+| `fr`        | French                |
+| `it`        | Italian               |
+| `de`        | German                |
+| `es`        | Spanish               |
+| `ru`        | Russian               |
+| `zh-Hans`   | Chinese (Simplified)  |
+| `zh-Hant`   | Chinese (Traditional) |
+| `ja-JP`     | Japanese              |
+| `ko-KR`     | Korean                |
+| `pt-BR`     | Portuguese (Brazil)   |
+
+The content of the localization JSON file is simply a mapping of string identifiers to their corresponding content. Take the following example from the `DisasterButton` Example Mod:
+
+```json
+/** en.json **/
+{
+  "notification.disaster-button": "A sudden chill runs down your spine."
+}
+```
+
+This registers the string identifier `notification.disaster-button` and it's corresponding English translation.
+
+**Note:** Localized String Identifiers have to be globally unique. It's a good idea to have your mod's name be part of it to avoid conflicts with other mods.
+
+## Textures
+Image files can be put in a `Textures` Asset subfolder to be loaded automatically by Winch and made available as `Texture2D` or `Sprite` objects. Conversion of images to textures is done by the [`ImageConversion.LoadImage()` method available in Unity](https://docs.unity3d.com/ScriptReference/ImageConversion.LoadImage.html). For compatibility with file formats, refer to the original Unity documentation.
+
+In code, the converted `Texture2D` or `Sprite` objects can be accessed using `TextureUtil.GetTexture()` and `TextureUtil.GetSprite()` respectively. The `key` parameter must be equal to the texture filename without the file extension. For example, an image file named `examplemod.exampletexture.png` would be accessible via the key `"examplemod.exampletexture"`.
+
+**Note:** Texture keys must be globally unique. It's a good idea to have your mod's name be part of it to avoid conflicts with other mods.
+
+## Items
+**TODO**
