@@ -310,6 +310,8 @@ The following list contains all abilities and their corresponding IDs as of DRED
 
 # Quest IDs
 The following list contains all quest ids, their corresponding quest step ids, and any related sub-quests.
+<br>
+Quests can be completed with command `quest.complete <id>`, started with `quest.start <id>`, and quest steps can be individually completed with `quest.step <stepid>`.
 
 |QuestID|StepIDs|Subquests|
 |-|-|-|
