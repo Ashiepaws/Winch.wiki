@@ -4,23 +4,42 @@ With Winch, each mod has it's own folder within the `Mods` folder in the root di
 # mod_meta.json
 Each mod requires a file named `mod_meta.json` which defines some metadata for the mod and allows Winch to know what exactly it has to load and do on startup. It's a basic JSON file which can/must have the following attributes:
 
-| Key             | Value                                                                                                                                                            |
-|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ModAssembly     | The name of the .dll file in your mod's folder which should be loaded. (Required)                                                                                |
-| Entrypoint      | The name of the method in your Mod Assembly which should be called when the game starts. Format: `<Namespace>.<Class>/<Method>` (Must be a `public static void`) |
-| Version         | A version number for your mod in the format `[(alpha \| beta)-](Major).(Minor)`. Recommended.                                                                    |
-| MinWinchVersion | A version number defining the minimum required version of Winch for the mod to load. Same format as `Version` field.                                             |
-| Dependencies    | A string array of mod names which your mod depends on. Minimum versions can be defined using `<ModName>@<MinimumVersion>`.                                       |
-| DefaultConfig   | A JSON object representing the default contents of your mod's config file. If undefined, no config file will be generated.                                       |
+| Key | Value | Required? | 
+|-|-|:-:|
+| ModAssembly     | The name of the .dll file in your mod's folder which should be loaded. | ✔️ |
+| Entrypoint      | The name of the method in your Mod Assembly which should be called when the game starts. Format: `<Namespace>.<Class>/<Method>` (Must be a `public static void`) | ✔️
+| Version         | A version number for your mod in the format `[(alpha \| beta)-](Major).(Minor)`. Recommended. | ❌
+| MinWinchVersion | A version number defining the minimum required version of Winch for the mod to load. Same format as `Version` field. | ✔️
+| Dependencies    | A string array of mod names which your mod depends on. Minimum versions can be defined using `<ModName>@<MinimumVersion>`.| ❌
+| DefaultConfig   | A JSON object representing the default contents of your mod's config file. If undefined, no config file will be generated.| ❌
+
 
 # Assets
 Winch features a multitude of automated asset loading mechanisms. All assets which should be loaded by Winch must be placed in a subfolder of an `Assets` folder within the mod's folder depending on the type of asset.
+### Example:
+```
+DREDGE/
+└── Mods/
+    └── ExampleMod/
+        ├── mod_meta.json
+        ├── ExampleMod.dll
+        └── Assets/
+            ├── Items/
+            │   ├── None
+            │   ├── General/
+            │   │   └── examplemod.item1.json
+            │   └── Equipment
+            ├── Localization/
+            │   └── en.json
+            └── Textures/
+                └── examplemod.item1.png
+```
 
 ## Localized Strings
 DREDGE uses Unity Localization in order to display text in various languages. Winch supports loading custom localized strings using a `Localization` Asset subfolder. You can put JSON files with the name format `<LocaleCode>.json` in this folder and they will be loaded and assigned to the corresponding Locale automatically. The following locales are available (as of DREDGE v1.0.4):
 
 | Locale Code | Language              |
-|-------------|-----------------------|
+|:-----------:|-----------------------|
 | `en`        | English               |
 | `fr`        | French                |
 | `it`        | Italian               |
