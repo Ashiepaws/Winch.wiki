@@ -25,10 +25,10 @@ DREDGE/
         ├── ExampleMod.dll
         └── Assets/
             ├── Items/
-            │   ├── None
             │   ├── General/
             │   │   └── examplemod.item1.json
-            │   └── Equipment
+            │   └── Fish/
+            │   │   └── examplemod.fish1.json
             ├── Localization/
             │   └── en.json
             └── Textures/
