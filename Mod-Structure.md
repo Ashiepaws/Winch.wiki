@@ -14,6 +14,11 @@ Each mod requires a file named `mod_meta.json` which defines some metadata for t
 | DefaultConfig   | A JSON object representing the default contents of your mod's config file. If undefined, no config file will be generated.| ❌
 
 
+
+***
+
+
+
 # Assets
 Winch features a multitude of automated asset loading mechanisms. All assets which should be loaded by Winch must be placed in a subfolder of an `Assets` folder within the mod's folder depending on the type of asset.
 ### Example:
@@ -34,6 +39,12 @@ DREDGE/
             └── Textures/
                 └── examplemod.item1.png
 ```
+
+
+
+***
+
+
 
 ## Localized Strings
 DREDGE uses Unity Localization in order to display text in various languages. Winch supports loading custom localized strings using a `Localization` Asset subfolder. You can put JSON files with the name format `<LocaleCode>.json` in this folder and they will be loaded and assigned to the corresponding Locale automatically. The following locales are available (as of DREDGE v1.0.4):
@@ -65,6 +76,12 @@ This registers the string identifier `notification.disaster-button` and it's cor
 
 **Note:** Localized String Identifiers have to be globally unique. It's a good idea to have your mod's name be part of it to avoid conflicts with other mods.
 
+
+
+***
+
+
+
 ## Textures
 Image files can be put in a `Textures` Asset subfolder to be loaded automatically by Winch and made available as `Texture2D` or `Sprite` objects. Conversion of images to textures is done by the [`ImageConversion.LoadImage()` method available in Unity](https://docs.unity3d.com/ScriptReference/ImageConversion.LoadImage.html). For compatibility with file formats, refer to the original Unity documentation.
 
@@ -72,5 +89,74 @@ In code, the converted `Texture2D` or `Sprite` objects can be accessed using `Te
 
 **Note:** Texture keys must be globally unique. It's a good idea to have your mod's name be part of it to avoid conflicts with other mods.
 
+
+
+***
+
+
+
 ## Items
+Winch can load custom items from an `Items` Asset subfolder automatically when the game starts. The items defined here will be loaded into the `ItemManager` game class. Each different type of item must be placed in a different subfolder of the `Items` folder. The following types are supported:
+
+| Subfolder Name | Item Type |
+|-|-|
+| `General` | General Items such as Trinkets and Quest Items |
+| `Fish`    | Items representing catchable fish              |
+
+Depending on the type of item, various attributes can be set. Refer to the following lists for more information.
+
+### All Item Types
+
+| Attribute | Description | Default Value |
+|-|-|-|
+| `itemNameKey`                  | ID of the Localized String containing the name of the item.                               | None      |
+| `itemDescriptionKey`           | ID of the Localized String containing the description of the item.                        | None      |
+| `itemInsaneTitleKey`           | ID of the Localized String containing the name of the item when sanity is low.            | None      |
+| `itemInsaneDescriptionKey`     | ID of the Localized String containing the description of the item when sanity is low.     | None      |
+| `itemType`                     | Defines the type of item. Refer to below for a list of accepted values.                   | `GENERAL` |
+| `itemSubtype`                  | Defines the type of item more specifically. Refer to below for a list of accepted values. | `GENERAL` |
+| `tooltipTextColor`             | Color of the font showing the name of the item when hovering over it.                     | White     |
+| `tooltipNotesColor`            | Color of the font showing the description of the item when hovering over it.              | White     |
+| `itemTypeIcon`                 | Name of the Sprite shown as the little icon next to the item name when hovering over it.  | None      |
+| `harvestParticlePrefab`        | ???                                                                                       | None      |
+| `overrideHarvestParticleDepth` | ???                                                                                       | `false`   |
+| `harvestParticleDepthOffset`   | ???                                                                                       | `-3`      |
+| `flattenParticleShape`         | ???                                                                                       | `false`   |
+| `availableInDemo`              | ???                                                                                       | `false`   |
+
+#### itemType Values
+Valid values for the `itemType` field are:
+* `NONE`
+* `GENERAL`
+* `EQUIPMENT`
+* `DAMAGE`
+* `ALL`
+
+#### itemSubtype Values
+Valid values for the `itemSubtype` field are:
+* `NONE`
+* `FISH`
+* `ENGINE`
+* `ROD`
+* `GENERAL`
+* `RELIC`
+* `TRINKET`
+* `MATERIAL`
+* `LIGHT`
+* `POT`
+* `NET`
+* `DREDGE`
+* `ALL`
+
+### General Item Types
+| Attribute | Description | Default Value |
+|-|-|-|
+| `canBeSoldByPlayer`     | Whether or not the player is able to sell this item.                  | `true`            |
+| `canBeSoldInBulkAction` | Whether or not the player is able to sell this item using "Sell all". | `true`            |
+| `value`                 | The value of the item in dollars when sold.                           | `0`               |
+| `hasSellOverride`       | ???                                                                   | `false`           |
+| `sellOverrideValue`     | ???                                                                   | `0`               |
+| `sprite`                | Name of the sprite which represents the item in the inventory.        | None              |
+| `itemColor`             | Background color overlaid onto occupied inventory slots.              | (65, 65, 65, 255) |
+
 **TODO**
