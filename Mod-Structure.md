@@ -7,7 +7,7 @@ Each mod requires a file named `mod_meta.json` which defines some metadata for t
 | Key | Value | Required? | 
 |-|-|:-:|
 | ModAssembly     | The name of the .dll file in your mod's folder which should be loaded. | ✔️ |
-| Entrypoint      | The name of the method in your Mod Assembly which should be called when the game starts. Format: `<Namespace>.<Class>/<Method>` (Must be a `public static void`) | ✔️
+| Entrypoint      | The name of the method in your Mod Assembly which should be called when the game starts. Format: `<Namespace>.<Class>/<Method>` (Must be a `public static void`) | ❌
 | Version         | A version number for your mod in the format `[(alpha \| beta)-](Major).(Minor)`. Recommended. | ❌
 | MinWinchVersion | A version number defining the minimum required version of Winch for the mod to load. Same format as `Version` field. | ✔️
 | Dependencies    | A string array of mod names which your mod depends on. Minimum versions can be defined using `<ModName>@<MinimumVersion>`.| ❌
