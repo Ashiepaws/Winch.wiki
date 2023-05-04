@@ -1,5 +1,5 @@
 # Winch
-- Download the latest version of Winch [here](github.com/Hacktix/Winch/releases/latest) by clicking on `Winch-[stage]-[version].zip` under Assets.
+- Download the latest version of Winch [here](https://github.com/Hacktix/Winch/releases/latest) by clicking on `Winch-[stage]-[version].zip` under Assets.
 - Navigate to your downloads folder, and extract the file by right clicking and clicking `Extract All`.
 - Copy the contents of that extracted folder into your install folder at `/Steam/steamapps/common/DREDGE`.
 - Which should look something like this:
