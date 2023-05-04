@@ -102,10 +102,11 @@ Winch can load custom items from an `Items` Asset subfolder automatically when t
 |-|-|
 | `General` | General Items such as Trinkets and Quest Items |
 | `Fish`    | Items representing catchable fish              |
+*Will add all other item types to this list once fully tested.*
 
 Depending on the type of item, various attributes can be set. Refer to the following lists for more information.
 
-### All Item Types
+### All Item Attributes
 
 | Attribute | Description | Default Value |
 |-|-|-|
@@ -126,37 +127,68 @@ Depending on the type of item, various attributes can be set. Refer to the follo
 
 #### itemType Values
 Valid values for the `itemType` field are:
-* `NONE`
-* `GENERAL`
-* `EQUIPMENT`
-* `DAMAGE`
-* `ALL`
+- `NONE`
+- `GENERAL`
+- `EQUIPMENT`
+- `DAMAGE`
+- `ALL`
 
 #### itemSubtype Values
 Valid values for the `itemSubtype` field are:
-* `NONE`
-* `FISH`
-* `ENGINE`
-* `ROD`
-* `GENERAL`
-* `RELIC`
-* `TRINKET`
-* `MATERIAL`
-* `LIGHT`
-* `POT`
-* `NET`
-* `DREDGE`
-* `ALL`
+- `NONE`
+- `FISH`
+- `ENGINE`
+- `ROD`
+- `GENERAL`
+- `RELIC`
+- `TRINKET`
+- `MATERIAL`
+- `LIGHT`
+- `POT`
+- `NET`
+- `DREDGE`
+- `ALL`
 
-### General Item Types
+## Type Specific Attributes
+### General (Spatial)
 | Attribute | Description | Default Value |
 |-|-|-|
-| `canBeSoldByPlayer`     | Whether or not the player is able to sell this item.                  | `true`            |
-| `canBeSoldInBulkAction` | Whether or not the player is able to sell this item using "Sell all". | `true`            |
-| `value`                 | The value of the item in dollars when sold.                           | `0`               |
-| `hasSellOverride`       | ???                                                                   | `false`           |
-| `sellOverrideValue`     | ???                                                                   | `0`               |
-| `sprite`                | Name of the sprite which represents the item in the inventory.        | None              |
-| `itemColor`             | Background color overlaid onto occupied inventory slots.              | (65, 65, 65, 255) |
+| `canBeSoldByPlayer` | Whether or not the player is able to sell this item. | `true` |
+| `canBeSoldInBulkAction` | Whether or not the player is able to sell this item using "Sell all". | `true` |
+| `value` | The value of the item in dollars when sold. | `0` |
+| `hasSellOverride` | ??? | `false` |
+| `sellOverrideValue` | ??? | `0` |
+| `sprite` | Name of the sprite which represents the item in the inventory. | None |
+| `itemColor` | Background color overlaid onto occupied inventory slots. | `(65, 65, 65, 255)` |
+| `canBeDiscardedByPlayer` | Whether or not the player can discard this item. | `true` |
+| `canBeDiscardedDuringQuestPickup` | Whether or not the item can be discarded during a quest pickup window. | `true` |
+| `damageMode` | Whether or not an item is damaged. | `NONE` |
+| `moveMode` | Determines the type of movement of the item within the inventory more specifically, see list below for more detail. | `FREE` |
+| `ignoreDamageWhenPlacing` | Whether or not placing this item can ignore damage. | `false` |
+| `isUnderlayItem` | ??? | `false` |
+| `forbidStorageTray` | ??? | `false` |
+| `dimensions` | Dimensions of the space that the item takes up in the inventory, represented by an array of coordinates relative to (0, 0) | `(0, 0)` |
+| `squishFactor` | ??? | `1f` |
+| `itemOwnPrerequisites` | ??? | None |
+| `researchPrerequisites` | ??? | None |
+| `researchPointsRequired` | ??? | `0` |
+| `buyableWithoutResearch` | Whether the item can be bought without having been researched. | `true` |
 
-**TODO**
+**TODO: Populate damageMode and moveMode documentation tables.**
+#### damageMode Values
+| Value | Description |
+|---|---|
+|  |  |
+|  |  |
+|  |  |
+
+#### moveMode Values
+| Value | Description |
+|---|---|
+|  |  |
+|  |  |
+|  |  |
+
+***
+
+**TODO: Populate tables for each default item type and specify enumerator values and corresponding purposes- remember to specify inheritance between types.**
