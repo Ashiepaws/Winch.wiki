@@ -15,7 +15,8 @@ The following list contains all items and their corresponding IDs as of DREDGE v
 |message-8|???|
 |message-9|Artifact Manifest|
 |message-old-mayor-1|Ragged Note|
-|book-barter-1|Haggling and Barteringbook-barter-2|
+|book-barter-1|Haggling and Bartering|
+|book-barter-2|Art of the Silver Tongue|
 |book-ecology-1|Sustainable Fishing|
 |book-ecology-2|A Plan For The Future|
 |book-equip-1|The Engineer's Companion|
@@ -23,7 +24,8 @@ The following list contains all items and their corresponding IDs as of DREDGE v
 |book-fishing-1|Rods, Reels and Rigs|
 |book-fishing-2|Advanced Fishing|
 |book-speed-1|Correct Engine Operation|
-|book-speed-2|Pushing The Limitbook-sanity-1|
+|book-speed-2|Pushing The Limit|
+|book-sanity-1|The Relaxed Mind|
 |book-sanity-2|Getting Over It With Mind and Body|
 |bait|Mixed Bait|
 |dmg|Damage|
