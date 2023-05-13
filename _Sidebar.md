@@ -12,11 +12,11 @@
 [home]: https://github.com/Hacktix/Winch/wiki
 
 [idtables]: https://github.com/Hacktix/Winch/wiki/ID-Tables
-[itemids]: https://github.com/Hacktix/Winch/wiki/ID-Tables#item-ids
-[upgradeids]: https://github.com/Hacktix/Winch/wiki/ID-Tables#upgrade-ids
-[abilityids]: https://github.com/Hacktix/Winch/wiki/ID-Tables#ability-ids
-[questids]: https://github.com/Hacktix/Winch/wiki/ID-Tables#quest-ids
-[worldeventids]: https://github.com/Hacktix/Winch/wiki/ID-Tables#worldevent-ids
+[itemids]: https://github.com/Hacktix/Winch/wiki/Item-IDs
+[upgradeids]: https://github.com/Hacktix/Winch/wiki/Upgrade-IDs
+[abilityids]: https://github.com/Hacktix/Winch/wiki/Ability-IDs
+[questids]: https://github.com/Hacktix/Winch/wiki/Quest-IDs
+[worldeventids]: https://github.com/Hacktix/Winch/wiki/World-Event-IDs
 
 [install]: https://github.com/Hacktix/Winch/wiki/Installation
 [modstructure]: https://github.com/Hacktix/Winch/wiki/Mod-Structure
