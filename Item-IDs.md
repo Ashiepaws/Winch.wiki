@@ -1,5 +1,4 @@
-# Item IDs
-The following list contains all items and their corresponding IDs as of DREDGE version 1.0.4. Spawn an item using the console with `item.add <id>`, replacing `<id>` with your chosen ID.
+The following list contains all items and their corresponding IDs as of DREDGE version 1.0.4.<br> Spawn an item using the console with `item.add <id>`, replacing `<id>` with your chosen ID.
 
 | ID | Item |
 | - | - |
