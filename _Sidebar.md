@@ -1,13 +1,13 @@
 # Winch
-* [Home][home]
-* [ID Tables][idtables]
+* [**Home**][home]
+* **ID Tables**
     * [Items][itemids]
     * [Upgrades][upgradeids]
     * [Abilities][abilityids]
     * [Quests][questids]
     * [World Events][worldeventids]
-* [Installation][install]
-* [Mod Structure][modstructure]
+* [**Installation**][install]
+* [**Mod Structure**][modstructure]
 
 [home]: https://github.com/Hacktix/Winch/wiki
 
