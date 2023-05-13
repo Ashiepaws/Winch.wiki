@@ -99,7 +99,7 @@ In code, the converted `Texture2D` or `Sprite` objects can be accessed using `Te
 Winch can load custom items from an `Items` Asset subfolder automatically when the game starts. The items defined here will be loaded into the `ItemManager` game class. Each different type of item must be placed in a different subfolder of the `Items` folder. The following types are supported:
 
 | Subfolder Name | Item Type |
-|-|-|
+|:-:|-|
 | `General` | General Items such as Trinkets and Quest Items |
 | `Fish`    | Items representing catchable fish              |
 *Will add all other item types to this list once fully tested.*
@@ -107,9 +107,9 @@ Winch can load custom items from an `Items` Asset subfolder automatically when t
 Depending on the type of item, various attributes can be set. Refer to the following lists for more information.
 
 ### All Item Attributes
-
+All items have these attributes available.
 | Attribute | Description | Default Value |
-|-|-|-|
+|:-:|-|-|
 | `itemNameKey`                  | ID of the Localized String containing the name of the item.                               | None      |
 | `itemDescriptionKey`           | ID of the Localized String containing the description of the item.                        | None      |
 | `itemInsaneTitleKey`           | ID of the Localized String containing the name of the item when sanity is low.            | None      |
@@ -149,10 +149,10 @@ Valid values for the `itemSubtype` field are:
 - `DREDGE`
 - `ALL`
 
-## Type Specific Attributes
-### General (Spatial)
+### Type Specific Attributes
+#### General (Spatial)
 | Attribute | Description | Default Value |
-|-|-|-|
+|:-:|-|-|
 | `canBeSoldByPlayer` | Whether or not the player is able to sell this item. | `true` |
 | `canBeSoldInBulkAction` | Whether or not the player is able to sell this item using "Sell all". | `true` |
 | `value` | The value of the item in dollars when sold. | `0` |
@@ -167,27 +167,131 @@ Valid values for the `itemSubtype` field are:
 | `ignoreDamageWhenPlacing` | Whether or not placing this item can ignore damage. | `false` |
 | `isUnderlayItem` | ??? | `false` |
 | `forbidStorageTray` | ??? | `false` |
-| `dimensions` | Dimensions of the space that the item takes up in the inventory, represented by an array of coordinates relative to (0, 0) | `(0, 0)` |
-| `squishFactor` | ??? | `1f` |
+| `dimensions` | Dimensions of the space that the item takes up in the inventory, represented by an array of coordinates relative to (0, 0) | `[(0, 0)]` |
+| `squishFactor` | Float determining how responsive held items are to movement. | `1` |
 | `itemOwnPrerequisites` | ??? | None |
 | `researchPrerequisites` | ??? | None |
 | `researchPointsRequired` | ??? | `0` |
 | `buyableWithoutResearch` | Whether the item can be bought without having been researched. | `true` |
 
-**TODO: Populate damageMode and moveMode documentation tables.**
-#### damageMode Values
+##### moveMode Values
 | Value | Description |
-|---|---|
-|  |  |
-|  |  |
-|  |  |
+|:-:|---|
+| `FREE` | Item can be moved freely |
+| `INSTALL` | Moving item will take in-game time to install. |
+| `NONE` | Item can't be moved around inventories. However, can still be moved between main inventory and storage. |
 
-#### moveMode Values
+##### damageMode Values
 | Value | Description |
-|---|---|
-|  |  |
-|  |  |
-|  |  |
+|:-:|---|
+| `NONE` | Item isn't influenced by damage |
+| `DURABILITY` | Receiving damage will reduce item durability |
+| `OPERATION` | Receiving damage will disable item operation, e.g., rods, engines, nets, lights |
+| `DESTROY` | Receiving damage will destroy this item. |
+
+#### Engine
+*Inherits from General (Spatial)*
+| Attribute | Description | Default Value |
+|:-:|-|-|
+| `speedBonus` | Float for how many knots the engine adds. | `0` |
+
+#### Light
+*Inherits from General (Spatial)*
+| Attribute | Description | Default Value |
+|:-:|-|-|
+| `lumens` | Float for how many lumens a light gives. | `500` |
+| `range` | Float for how many metres a light gives | `10` |
+
+#### Harvestable
+*Inherits from General (Spatial)*
+| Attribute | Description | Default Value |
+|:-:|-|-|
+| `harvestMinigameType` | Type of harvest minigame for this item, see list below for more detail. | `FISHING_RADIAL` |
+| `perSpotMin` | Minimum number of this item per harvest zone | `1` |
+| `perSpotMax` | Maximum number of this item per harvest zone | `1` |
+| `harvestItemWeight` | Weight of this item, used in probabilities where fish caught is RNG-based | `1` |
+| `regenHarvestSpotOnDestroy` | Whether a harvest zone for this item will respawn | `true` |
+| `harvestPOICategory` | Type of harvestPOI of this item, see list below for more detail. | `FISH_SMALL` |
+| `harvestableType` | Type of harvestable, see list below for more detail. | `SHALLOW` |
+| `harvestDifficulty` | Difficulty of this item's harvest minigame, see list below for more detail. | `EASY` |
+| `canBeReplacedWithResearchItem` | Whether this item can be replaced by a research item when caught in a crab pot. | `false` |
+| `canBeCaughtByRod` | Whether this item can be caught with a rod | `true` |
+| `CanBeCaughtByPot` | Whether this item can be caught with a crab pot | `false` |
+| `CanBeCaughtByNet` | Whether this item can be caught with a net | `false` |
+| `affectedByFishingSustain` | Whether the harvest zone of this item is affected by book Fishing Sustain bonuses | `true` |
+| `hasMinDepth` | Whether this item has a minimum depth for being caught | `false` |
+| `minDepth` | Minimum depth for this item to be caught | `SHALLOW` |
+| `hasMaxDepth` | Whether this item has a maximum depth for being caught. | `false` |
+| `maxDepth` | Maximum depth for this item to be caught | `VERY_DEEP` |
+| `zonesFoundIn` | Zones  this item is found in. | `ALL` |
+
+##### harvestMinigameType Values
+| Value | Description |
+|:-:|---|
+| `FISHING_RADIAL` |  |
+| `FISHING_PENDULUM` |  |
+| `FISHING_BALL_CATCHER` |  |
+| `FISHING_DIAMOND` |  |
+| `DREDGE_RADIAL` |  |
+
+##### harvestPOICategory Values
+| Value | Description |
+|:-:|---|
+| `NONE` |  |
+| `FISH_SMALL` |  |
+| `FISH_MEDIUM` |  |
+| `FISH_LARGE` |  |
+| `TRINKET` |  |
+| `MATERIAL` |  |
+| `RELIC` |  |
+
+##### harvestableType Values
+| Value | Description |
+|:-:|---|
+| `NONE` |  |
+| `COASTAL` |  |
+| `SHALLOW` |  |
+| `OCEANIC` |  |
+| `ABYSSAL` |  |
+| `HADAL` |  |
+| `VOLCANIC` |  |
+| `MANGROVE` |  |
+| `DREDGE` |  |
+| `COUNT` | ?? |
+
+##### harvestDifficulty Values
+| Value | Description |
+|:-:|---|
+| `VERY_EASY` |  |
+| `EASY` |  |
+| `MEDIUM` |  |
+| `HARD` |  |
+| `VERY_HARD` |  |
+
+##### depthEnum Values
+| Value | Description |
+|:-:|---|
+| `VERY_SHALLOW` | |
+| `SHALLOW` |  |
+| `MEDIUM` |  |
+| `DEEP` |  |
+| `VERY_DEEP` |  |
+
+##### zoneEnum Values
+| Value | Description |
+|:-:|---|
+| `NONE` |  |
+| `THE_MARROWS` |  |
+| `GALE_CLIFFS` |  |
+| `STELLAR_BASIN` |  |
+| `TWISTED_STRAND` |  |
+| `DEVILS_SPINE` |  |
+| `OPEN_OCEAN` |  |
+| `ALL` |  |
+
+#### 
+| Attribute | Description | Default Value |
+|:-:|-|-|
 
 ***
 
